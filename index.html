@@ -11,8 +11,8 @@
   }
 
   html, body {
-    height: auto;
-    min-height: 0;
+    width: 100%;
+    height: 100%;
     margin: 0;
     padding: 0;
     background-color: transparent;
@@ -23,20 +23,32 @@
   body {
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: stretch;
   }
 
-  /* Contenedor horizontal sin relleno vertical extra */
+  /* Ocupa todo el alto del marco de Notion y separa tarjetas e imagen */
+  .widget-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    height: 100%;
+    max-width: 390px;
+    padding: 4px 8px 6px 8px;
+  }
+
+  /* Fila horizontal de 3 tarjetas */
   .cards-row {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
+    flex: 0 0 auto;
     gap: 8px;
     justify-content: center;
     align-items: center;
     width: 100%;
-    max-width: 390px;
-    padding: 4px 8px;
   }
 
   /* Tarjeta cuadrada adaptable */
@@ -104,51 +116,77 @@
     line-height: 1.25;
     word-break: break-word;
   }
+
+  /* Imagen fija inferior: aprovecha al máximo el espacio vertical restante */
+  .bottom-banner {
+    flex: 1 1 auto;
+    min-height: 110px;
+    width: 100%;
+    max-width: 374px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+    pointer-events: none;
+  }
+
+  .bottom-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
 </style>
 </head>
 <body>
 
-  <div class="cards-row">
-    
-    <!-- 1ERA TARJETA -->
-    <div class="flip-card" onclick="this.classList.toggle('flipped')">
-      <div class="flip-card-inner">
-        <div class="flip-card-front">
-          <img src="https://i.ibb.co/xST0PrWn/a344090a56fde9e6f81df5bf0f2d7629.jpg" alt="Tarjeta 1 Lado A">
-        </div>
-        <div class="flip-card-back">
-          <div class="goal-text">░L░o░o░s░e░ ░w░e░i░g░h░t░ ░(░1░0░k░g░)░</div>
-          <img src="https://i.ibb.co/Rk3X2gS5/Lose-weight-10kg-20261211-012339-0000.jpg" alt="Tarjeta 1 Lado B">
-        </div>
-      </div>
-    </div>
-
-    <!-- 2DA TARJETA -->
-    <div class="flip-card" onclick="this.classList.toggle('flipped')">
-      <div class="flip-card-inner">
-        <div class="flip-card-front">
-          <img src="https://i.ibb.co/xtjrdtk1/6d68e8e6abda1bd6b77996f12545c670.jpg" alt="Tarjeta 2 Lado A">
-        </div>
-        <div class="flip-card-back">
-          <div class="goal-text">░G░e░t░ ░m░y░ ░d░e░g░r░e░e░</div>
-          <img src="https://i.ibb.co/1GXTcZjX/Lose-weight-10kg-20261211-012357-0000.jpg" alt="Tarjeta 2 Lado B">
+  <div class="widget-stack">
+    <div class="cards-row">
+      
+      <!-- 1ERA TARJETA -->
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="https://i.ibb.co/xST0PrWn/a344090a56fde9e6f81df5bf0f2d7629.jpg" alt="Tarjeta 1 Lado A">
+          </div>
+          <div class="flip-card-back">
+            <div class="goal-text">░L░o░o░s░e░ ░w░e░i░g░h░t░ ░(░1░0░k░g░)░</div>
+            <img src="https://i.ibb.co/Rk3X2gS5/Lose-weight-10kg-20261211-012339-0000.jpg" alt="Tarjeta 1 Lado B">
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- 3RA TARJETA -->
-    <div class="flip-card" onclick="this.classList.toggle('flipped')">
-      <div class="flip-card-inner">
-        <div class="flip-card-front">
-          <img src="https://i.ibb.co/FqqLJNxg/25299b2162d30c4040590cf781fcdb54.jpg" alt="Tarjeta 3 Lado A">
-        </div>
-        <div class="flip-card-back">
-          <div class="goal-text">░B░e░ ░h░a░p░p░y░</div>
-          <img src="https://i.ibb.co/SD36nR8h/Lose-weight-10kg-20261211-012348-0000.jpg" alt="Tarjeta 3 Lado B">
+      <!-- 2DA TARJETA -->
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="https://i.ibb.co/xtjrdtk1/6d68e8e6abda1bd6b77996f12545c670.jpg" alt="Tarjeta 2 Lado A">
+          </div>
+          <div class="flip-card-back">
+            <div class="goal-text">░G░e░t░ ░m░y░ ░d░e░g░r░e░e░</div>
+            <img src="https://i.ibb.co/1GXTcZjX/Lose-weight-10kg-20261211-012357-0000.jpg" alt="Tarjeta 2 Lado B">
+          </div>
         </div>
       </div>
+
+      <!-- 3RA TARJETA -->
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="https://i.ibb.co/FqqLJNxg/25299b2162d30c4040590cf781fcdb54.jpg" alt="Tarjeta 3 Lado A">
+          </div>
+          <div class="flip-card-back">
+            <div class="goal-text">░B░e░ ░h░a░p░p░y░</div>
+            <img src="https://i.ibb.co/SD36nR8h/Lose-weight-10kg-20261211-012348-0000.jpg" alt="Tarjeta 3 Lado B">
+          </div>
+        </div>
+      </div>
+
     </div>
 
+    <!-- IMAGEN FIJA INFERIOR -->
+    <div class="bottom-banner">
+      <img src="banner.jpg" alt="Imagen fija inferior">
+    </div>
   </div>
 
 </body>
