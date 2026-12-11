@@ -10,18 +10,23 @@
     padding: 0;
   }
 
+  html, body {
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+  }
+
   body {
     display: flex;
     justify-content: center;
-    align-items: center;
-    min-height: auto;
-    padding: 8px 0;
-    background-color: transparent;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    overflow-x: hidden;
+    align-items: flex-start;
   }
 
-  /* Contenedor horizontal ajustado al ancho móvil */
+  /* Contenedor horizontal sin relleno vertical extra */
   .cards-row {
     display: flex;
     flex-direction: row;
@@ -31,10 +36,10 @@
     align-items: center;
     width: 100%;
     max-width: 390px;
-    padding: 8px;
+    padding: 4px 8px;
   }
 
-  /* Tarjeta cuadrada adaptable (3 por fila en móvil) */
+  /* Tarjeta cuadrada adaptable */
   .flip-card {
     flex: 1 1 0;
     aspect-ratio: 1 / 1;
@@ -45,7 +50,6 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Contenedor que gira */
   .flip-card-inner {
     position: relative;
     width: 100%;
@@ -54,15 +58,13 @@
     transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
     transform-style: preserve-3d;
     border-radius: 14px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
   }
 
-  /* Giro al tocar */
   .flip-card.flipped .flip-card-inner {
     transform: rotateY(180deg);
   }
 
-  /* Caras compartidas */
   .flip-card-front, .flip-card-back {
     position: absolute;
     width: 100%;
@@ -74,32 +76,21 @@
     background-color: #ffffff;
   }
 
-  /* Lado A */
-  .flip-card-front img {
+  .flip-card-front img, .flip-card-back img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
 
-  /* Lado B */
   .flip-card-back {
     transform: rotateY(180deg);
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: #ffffff;
     border: 1px solid #efefef;
   }
 
-  .flip-card-back img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* Texto superior proporcional para pantallas angostas */
   .goal-text {
     position: absolute;
     top: 10%;
@@ -122,11 +113,9 @@
     <!-- 1ERA TARJETA -->
     <div class="flip-card" onclick="this.classList.toggle('flipped')">
       <div class="flip-card-inner">
-        <!-- Lado A -->
         <div class="flip-card-front">
           <img src="https://i.ibb.co/xST0PrWn/a344090a56fde9e6f81df5bf0f2d7629.jpg" alt="Tarjeta 1 Lado A">
         </div>
-        <!-- Lado B -->
         <div class="flip-card-back">
           <div class="goal-text">░L░o░o░s░e░ ░w░e░i░g░h░t░ ░(░1░0░k░g░)░</div>
           <img src="https://i.ibb.co/Rk3X2gS5/Lose-weight-10kg-20261211-012339-0000.jpg" alt="Tarjeta 1 Lado B">
@@ -137,11 +126,9 @@
     <!-- 2DA TARJETA -->
     <div class="flip-card" onclick="this.classList.toggle('flipped')">
       <div class="flip-card-inner">
-        <!-- Lado A -->
         <div class="flip-card-front">
           <img src="https://i.ibb.co/xtjrdtk1/6d68e8e6abda1bd6b77996f12545c670.jpg" alt="Tarjeta 2 Lado A">
         </div>
-        <!-- Lado B -->
         <div class="flip-card-back">
           <div class="goal-text">░G░e░t░ ░m░y░ ░d░e░g░r░e░e░</div>
           <img src="https://i.ibb.co/1GXTcZjX/Lose-weight-10kg-20261211-012357-0000.jpg" alt="Tarjeta 2 Lado B">
@@ -152,11 +139,9 @@
     <!-- 3RA TARJETA -->
     <div class="flip-card" onclick="this.classList.toggle('flipped')">
       <div class="flip-card-inner">
-        <!-- Lado A -->
         <div class="flip-card-front">
           <img src="https://i.ibb.co/FqqLJNxg/25299b2162d30c4040590cf781fcdb54.jpg" alt="Tarjeta 3 Lado A">
         </div>
-        <!-- Lado B -->
         <div class="flip-card-back">
           <div class="goal-text">░B░e░ ░h░a░p░p░y░</div>
           <img src="https://i.ibb.co/SD36nR8h/Lose-weight-10kg-20261211-012348-0000.jpg" alt="Tarjeta 3 Lado B">
