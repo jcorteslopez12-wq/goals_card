@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.cdnfonts.com/css/tex-gyre-termes" rel="stylesheet">
 <style>
   * {
     box-sizing: border-box;
@@ -24,39 +23,26 @@
   body {
     display: flex;
     justify-content: center;
-    align-items: stretch;
+    align-items: center;
   }
 
-  /* Contenedor principal: cita cerca de las tarjetas sin centrarla abajo */
-  .widget-stack {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 8px;
+  /* Contenedor que ocupa la altura disponible del bloque de Notion */
+  .card-stage {
     width: 100%;
     height: 100%;
-    max-width: 390px;
-    padding: 4px 8px 6px 8px;
-  }
-
-  /* Fila horizontal de 3 tarjetas */
-  .cards-row {
+    max-width: 420px;
+    padding: 6px 8px;
     display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    flex: 0 0 auto;
-    gap: 8px;
     justify-content: center;
     align-items: center;
-    width: 100%;
   }
 
-  /* Tarjeta cuadrada adaptable */
+  /* Tarjeta que se adapta a la altura del marco manteniendo proporción cuadrada */
   .flip-card {
-    flex: 1 1 0;
+    height: 100%;
+    max-height: 100%;
     aspect-ratio: 1 / 1;
-    max-width: 118px;
+    max-width: 100%;
     perspective: 1000px;
     cursor: pointer;
     user-select: none;
@@ -70,8 +56,8 @@
     text-align: center;
     transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
     transform-style: preserve-3d;
-    border-radius: 14px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
   }
 
   .flip-card.flipped .flip-card-inner {
@@ -84,119 +70,104 @@
     height: 100%;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
-    border-radius: 14px;
+    border-radius: 16px;
     overflow: hidden;
+  }
+
+  .flip-card-front {
     background-color: #ffffff;
   }
 
-  .flip-card-front img, .flip-card-back img {
+  .flip-card-front img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
 
+  /* Reverso con las 3 metas centradas y las alas pixeladas abajo en #686868 */
   .flip-card-back {
     transform: rotateY(180deg);
+    background-color: #faf7f2;
+    border: 1px solid #ece6de;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     align-items: center;
-    border: 1px solid #efefef;
+    padding: 16px 10px 12px 10px;
   }
 
-  .goal-text {
-    position: absolute;
-    top: 10%;
-    left: 4px;
-    right: 4px;
-    font-size: clamp(6.5px, 2.1vw, 8.5px);
+  .goals-group {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .goal-item {
+    font-size: clamp(9.5px, 2.9vw, 13px);
     font-weight: 600;
-    color: #3a3a3a;
+    color: #686868;
     text-align: center;
-    z-index: 2;
-    line-height: 1.25;
+    line-height: 1.3;
     word-break: break-word;
   }
 
-  /* Cita inferior más grande y pegada arriba */
-  .bottom-quote {
+  .pixel-wings {
     flex: 0 0 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    width: 100%;
-    max-width: 374px;
-    padding: 2px 8px;
-    color: #686868;
-    font-family: 'TeX Gyre Termes', 'Times New Roman', Georgia, serif;
-    pointer-events: none;
-    user-select: none;
-  }
-
-  .quote-text {
-    font-size: clamp(15.5px, 4.5vw, 18.5px);
-    line-height: 1.35;
-    letter-spacing: 0.1px;
-  }
-
-  .quote-author {
-    margin-top: 5px;
-    font-size: clamp(14px, 4.1vw, 17px);
-    line-height: 1.3;
+    width: clamp(68px, 24%, 98px);
+    height: auto;
+    shape-rendering: crispEdges;
+    display: block;
   }
 </style>
 </head>
 <body>
 
-  <div class="widget-stack">
-    <div class="cards-row">
-      
-      <!-- 1ERA TARJETA -->
-      <div class="flip-card" onclick="this.classList.toggle('flipped')">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <img src="https://i.ibb.co/xST0PrWn/a344090a56fde9e6f81df5bf0f2d7629.jpg" alt="Tarjeta 1 Lado A">
+  <div class="card-stage">
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="lino.png" alt="Lado A">
+        </div>
+        <div class="flip-card-back">
+          <div class="goals-group">
+            <div class="goal-item">░L░o░o░s░e░ ░w░e░i░g░h░t░ ░(░1░0░k░g░)░</div>
+            <div class="goal-item">░G░e░t░ ░m░y░ ░d░e░g░r░e░e░</div>
+            <div class="goal-item">░B░e░ ░h░a░p░p░y░</div>
           </div>
-          <div class="flip-card-back">
-            <div class="goal-text">░L░o░o░s░e░ ░w░e░i░g░h░t░ ░(░1░0░k░g░)░</div>
-            <img src="https://i.ibb.co/Rk3X2gS5/Lose-weight-10kg-20261211-012339-0000.jpg" alt="Tarjeta 1 Lado B">
-          </div>
+
+          <svg class="pixel-wings" viewBox="0 0 28 10" fill="#686868" aria-hidden="true">
+            <!-- Ala izquierda pixelada -->
+            <rect x="2" y="2" width="2" height="2"/>
+            <rect x="4" y="1" width="2" height="2"/>
+            <rect x="6" y="2" width="2" height="2"/>
+            <rect x="8" y="3" width="2" height="2"/>
+            <rect x="10" y="4" width="2" height="2"/>
+            <rect x="3" y="4" width="2" height="2"/>
+            <rect x="5" y="4" width="2" height="2"/>
+            <rect x="7" y="5" width="2" height="2"/>
+            <rect x="9" y="6" width="2" height="2"/>
+            <rect x="5" y="6" width="2" height="2"/>
+            <rect x="7" y="7" width="2" height="2"/>
+            <!-- Ala derecha pixelada -->
+            <rect x="24" y="2" width="2" height="2"/>
+            <rect x="22" y="1" width="2" height="2"/>
+            <rect x="20" y="2" width="2" height="2"/>
+            <rect x="18" y="3" width="2" height="2"/>
+            <rect x="16" y="4" width="2" height="2"/>
+            <rect x="23" y="4" width="2" height="2"/>
+            <rect x="21" y="4" width="2" height="2"/>
+            <rect x="19" y="5" width="2" height="2"/>
+            <rect x="17" y="6" width="2" height="2"/>
+            <rect x="21" y="6" width="2" height="2"/>
+            <rect x="19" y="7" width="2" height="2"/>
+          </svg>
         </div>
       </div>
-
-      <!-- 2DA TARJETA -->
-      <div class="flip-card" onclick="this.classList.toggle('flipped')">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <img src="https://i.ibb.co/xtjrdtk1/6d68e8e6abda1bd6b77996f12545c670.jpg" alt="Tarjeta 2 Lado A">
-          </div>
-          <div class="flip-card-back">
-            <div class="goal-text">░G░e░t░ ░m░y░ ░d░e░g░r░e░e░</div>
-            <img src="https://i.ibb.co/1GXTcZjX/Lose-weight-10kg-20261211-012357-0000.jpg" alt="Tarjeta 2 Lado B">
-          </div>
-        </div>
-      </div>
-
-      <!-- 3RA TARJETA -->
-      <div class="flip-card" onclick="this.classList.toggle('flipped')">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <img src="https://i.ibb.co/FqqLJNxg/25299b2162d30c4040590cf781fcdb54.jpg" alt="Tarjeta 3 Lado A">
-          </div>
-          <div class="flip-card-back">
-            <div class="goal-text">░B░e░ ░h░a░p░p░y░</div>
-            <img src="https://i.ibb.co/SD36nR8h/Lose-weight-10kg-20261211-012348-0000.jpg" alt="Tarjeta 3 Lado B">
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- CITA INFERIOR FIJA -->
-    <div class="bottom-quote">
-      <p class="quote-text">"Even in your uncertainty, and even in your waiting, you have made it this far, and that is worth celebrating."</p>
-      <span class="quote-author">— Morgan Harper Nichols</span>
     </div>
   </div>
 
